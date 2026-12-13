@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "ulke": "İtalya",
+    "sehir": "Roma",
+    "bolge": "avrupa",
+    "tarih": "2025-07-12",
+    "puan": 5,
+    "gidildi": true,
+    "notlar": "Kolezyum'a sabah erken gitmek gerekiyor"
+  },
+  {
+    "id": 2,
+    "ulke": "Japonya",
+    "sehir": "Kyoto",
+    "bolge": "asya",
+    "tarih": null,
+    "puan": null,
+    "gidildi": false,
+    "notlar": "Sonbaharda gitmek istiyorum"
+  },
+  {
+    "id": 3,
+    "ulke": "Türkiye",
+    "sehir": "İstanbul",
+    "bolge": "avrupa",
+    "tarih": "2024-04-20",
+    "puan": 4,
+    "gidildi": true,
+    "notlar": "Lale zamanı Emirgan"
+  },
+  {
+    "id": 4,
+    "ulke": "Portekiz",
+    "sehir": "Lizbon",
+    "bolge": "avrupa",
+    "tarih": "2027-03-15",
+    "puan": null,
+    "gidildi": false,
+    "notlar": "Tramvay 28'e binilecek"
+  },
+  {
+    "id": 5,
+    "ulke": "Fas",
+    "sehir": "Marakeş",
+    "bolge": "afrika",
+    "tarih": "2026-02-08",
+    "puan": 4,
+    "gidildi": true,
+    "notlar": ""
+  },
+  {
+    "id": 6,
+    "ulke": "Fransa",
+    "sehir": "Paris",
+    "bolge": "avrupa",
+    "tarih": "2026-05-01",
+    "puan": 5,
+    "gidildi": true,
+    "notlar": "Louvre çok kalabalıktı"
+  }
+]

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seyahat Listesi</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    li { margin-bottom: 8px; }
+    .gidildi { color: green; }
+    .gidilecek { color: #b26b00; }
+  </style>
+</head>
+<body>
+  <h1>Seyahat Listesi</h1>
+  <ul id="liste"><li>Yükleniyor...</li></ul>
+
+  <script>
+    async function seyahatleriGoster() {
+      const liste = document.getElementById('liste');
+      try {
+        const cevap = await fetch('/api/seyahatler?limit=50');
+        // fetch 404/500'de hata fırlatmaz; durumu kendimiz kontrol etmeliyiz.
+        if (!cevap.ok) throw new Error(`Sunucu ${cevap.status} döndürdü`);
+        const { veri } = await cevap.json();
+
+        liste.innerHTML = '';
+        veri.forEach((s) => {
+          const li = document.createElement('li');
+          li.className = s.gidildi ? 'gidildi' : 'gidilecek';
+          const puan = s.puan ? ` – ${'★'.repeat(s.puan)}` : '';
+          // textContent kullanıyoruz: notlara HTML yazılırsa sayfada çalışmasın (XSS).
+          li.textContent = `${s.sehir}, ${s.ulke} (${s.gidildi ? 'gidildi' : 'gidilecek'})${puan}`;
+          liste.appendChild(li);
+        });
+      } catch (err) {
+        liste.innerHTML = '';
+        const li = document.createElement('li');
+        li.textContent = `Liste yüklenemedi: ${err.message}`;
+        liste.appendChild(li);
+      }
+    }
+
+    seyahatleriGoster();
+  </script>
+</body>
+</html>

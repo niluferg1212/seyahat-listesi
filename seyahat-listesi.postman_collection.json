@@ -1,0 +1,802 @@
+{
+	"info": {
+		"_postman_id": "93624038-8dc5-468e-ba70-3fa446a2bc12",
+		"name": "Seyahat Listesi API",
+		"description": "Seyahat Listesi API. '1 - CRUD' klasörünü yukarıdan aşağıya sırayla çalıştırın: eklenen seyahatin id'si sonraki isteklerde otomatik kullanılır.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1 - CRUD (zorunlu)",
+			"item": [
+				{
+					"name": "1. Seyahat ekleme",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status kodu 201\", function () { pm.response.to.have.status(201); });",
+									"const seyahat = pm.response.json();",
+									"pm.collectionVariables.set(\"seyahatId\", seyahat.id);",
+									"pm.test(\"Kayıt id ile oluşturuldu\", function () { pm.expect(seyahat.id).to.be.a(\"number\"); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ulke\": \"Fransa\",\n  \"sehir\": \"Paris\",\n  \"bolge\": \"avrupa\",\n  \"gidildi\": false,\n  \"notlar\": \"Louvre\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2. Seyahat listeleme",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status kodu 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"veri bir dizi\", function () { pm.expect(pm.response.json().veri).to.be.an(\"array\"); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3. Seyahat detayı",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status kodu 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"Doğru kayıt geldi\", function () { pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"seyahatId\"))); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/{{seyahatId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"{{seyahatId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4. Seyahat güncelleme",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status kodu 200\", function () { pm.response.to.have.status(200); });",
+									"pm.test(\"gidildi true oldu\", function () { pm.expect(pm.response.json().gidildi).to.eql(true); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/{{seyahatId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"{{seyahatId}}"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ulke\": \"Fransa\",\n  \"sehir\": \"Paris\",\n  \"bolge\": \"avrupa\",\n  \"gidildi\": true,\n  \"puan\": 5,\n  \"tarih\": \"2026-05-01\",\n  \"notlar\": \"Louvre çok kalabalıktı\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "5. Seyahat silme",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status kodu 200\", function () { pm.response.to.have.status(200); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/{{seyahatId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"{{seyahatId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2 - Seyahatler (filtre, arama, sayfalama, rapor)",
+			"item": [
+				{
+					"name": "Tüm seyahatler",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filtre: Avrupa, gidilmemiş",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler?gidildi=false&bolge=avrupa",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							],
+							"query": [
+								{
+									"key": "gidildi",
+									"value": "false"
+								},
+								{
+									"key": "bolge",
+									"value": "avrupa"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Arama: istanbul",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler?ara=istanbul",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							],
+							"query": [
+								{
+									"key": "ara",
+									"value": "istanbul"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sayfalama: sayfa 2, limit 2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler?sayfa=2&limit=2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							],
+							"query": [
+								{
+									"key": "sayfa",
+									"value": "2"
+								},
+								{
+									"key": "limit",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "İstatistik (tümü)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/istatistik",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"istatistik"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "İstatistik (sadece avrupa)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/istatistik/avrupa",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"istatistik",
+								"avrupa"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dışa aktar (JSON dosyası)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/disa-aktar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"disa-aktar"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3 - Kullanıcılar",
+			"item": [
+				{
+					"name": "Tüm kullanıcılar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/kullanicilar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"kullanicilar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tek kullanıcı (id 1)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/kullanicilar/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"kullanicilar",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Yeni kullanıcı ekle",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/kullanicilar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"kullanicilar"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ad\": \"Zeynep Demir\",\n  \"email\": \"zeynep@ornek.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Kullanıcıyı güncelle (id 3)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/kullanicilar/3",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"kullanicilar",
+								"3"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ad\": \"Zeynep D.\",\n  \"email\": \"zeynep@ornek.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Kullanıcıyı sil (id 3)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/kullanicilar/3",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"kullanicilar",
+								"3"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4 - Genel",
+			"item": [
+				{
+					"name": "Sağlık kontrolü (os)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/saglik",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"saglik"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Yönlendirme (/api → /api/seyahatler)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5 - Hata testleri",
+			"item": [
+				{
+					"name": "400 - Doğrulama hatası",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ulke\": \"\",\n  \"bolge\": \"mars\",\n  \"gidildi\": \"false\",\n  \"puan\": 4\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 - Geçersiz id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/abc",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"abc"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 - Geçersiz filtre",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler?gidildi=evet",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							],
+							"query": [
+								{
+									"key": "gidildi",
+									"value": "evet"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "401 - Anahtarsız istek",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ulke\": \"Fransa\",\n  \"sehir\": \"Paris\",\n  \"bolge\": \"avrupa\",\n  \"gidildi\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "403 - Yanlış anahtar",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "yanlis",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 - Olmayan kayıt",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/seyahatler/999",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"seyahatler",
+								"999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 - Olmayan API yolu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/yok",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"yok"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "409 - Aynı e-posta",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-api-anahtari",
+								"value": "{{apiAnahtari}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/kullanicilar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"kullanicilar"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ad\": \"Başka Ayşe\",\n  \"email\": \"ayse@ornek.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "apiAnahtari",
+			"value": "gelistirme-anahtari",
+			"type": "string"
+		},
+		{
+			"key": "seyahatId",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
